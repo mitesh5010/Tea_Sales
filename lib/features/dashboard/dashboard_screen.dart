@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:tea_sales/core/theme/app_theme.dart';
 
 
@@ -18,15 +17,6 @@ class DashboardScreen extends StatelessWidget {
         ),
         centerTitle: true,
         elevation: 0,
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => context.push('/add-sale'),
-        backgroundColor: Colors.brown,
-        child: const Icon(
-          Icons.local_cafe, // Tea cup icon
-          size: 28,
-          color: Colors.white,
-        ),
       ),
       body: Container(
         decoration: const BoxDecoration(gradient: TeaAppTheme.backgroundGradient),
