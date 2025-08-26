@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tea_sales/core/theme/app_theme.dart';
 
+import '../custom_bar/top_bar.dart';
+
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -9,15 +11,7 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        title: Text("Dashboard",
-            style: TeaAppTheme.textTheme.headlineLarge?.copyWith(color: Colors.white)),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: TeaAppTheme.primaryGradient),
-        ),
-        centerTitle: true,
-        elevation: 0,
-      ),
+      appBar: const TopBar(title: "Home"),
       body: Container(
         decoration: const BoxDecoration(gradient: TeaAppTheme.backgroundGradient),
         child: SafeArea(
