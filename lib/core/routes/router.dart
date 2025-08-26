@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tea_sales/features/add_sales/add_sale_screen.dart';
+import 'package:tea_sales/features/settings/setting_screen.dart';
 import '../../features/custom_bar/bottom_nav.dart';
 import '../../features/customers/customers_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
@@ -33,6 +34,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(
+            path: '/settings',
+            builder: (context, state) => const SettingScreen(),
+          ),
     ],
   );
 });

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../custom_bar/top_bar.dart';
+
 class ReportScreen extends StatelessWidget {
   const ReportScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text("Report Screen"),
+    return Scaffold(
+      appBar: const TopBar(title: "Reports"),
+      body: Center(child: Text("Reports Page")),
     );
   }
 }

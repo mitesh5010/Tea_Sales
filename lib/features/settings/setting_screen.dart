@@ -5,8 +5,11 @@ class SettingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text("setting Screen"),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Setting"),
+        backgroundColor: Colors.brown,
+      ),
     );
   }
 }
