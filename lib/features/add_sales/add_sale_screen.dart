@@ -12,6 +12,7 @@ class AddSaleScreen extends StatefulWidget {
 class _AddSaleScreenState extends State<AddSaleScreen>
     with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
+  DateTime _selectedDate = DateTime.now();
 
   // Preloaded customer list (you can load this from DB later)
   final List<String> customers = ["Ramesh", "Suresh", "Mahesh", "Kamlesh"];
@@ -65,12 +66,13 @@ class _AddSaleScreenState extends State<AddSaleScreen>
       child: Scaffold(
         appBar: const TopBar(title: "Add Sale"),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).padding.bottom),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                _buildDateSelector(),
                 // 👤 Customer Dropdown
                 Card(
                   elevation: 4,
@@ -106,7 +108,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                // const SizedBox(height: 20),
                 // 🧾 Total Cups Display + Quick Buttons
                 Card(
                   elevation: 4,
@@ -126,7 +128,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        // const SizedBox(height: 12),
 
                         // ➖ Counter Row ➕
                         Row(
@@ -165,7 +167,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                           ],
                         ),
 
-                        const SizedBox(height: 16),
+                        // const SizedBox(height: 16),
 
                         // ⚡ Quick Add Buttons
                         Wrap(
@@ -185,7 +187,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                // const SizedBox(height: 20),
 
                 // 📝 Notes (Optional)
                 Card(
@@ -200,7 +202,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                     ),
                     child: TextFormField(
                       controller: notesController,
-                      maxLines: 3,
+                      maxLines: 2,
                       decoration: const InputDecoration(
                         prefixIcon: Icon(Icons.note_alt),
                         labelText: "Notes (optional)",
@@ -209,7 +211,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                   ),
                 ),
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
 
                 // 🌈 Save Button
                 GradientButton(
@@ -224,6 +226,55 @@ class _AddSaleScreenState extends State<AddSaleScreen>
       ),
     );
   }
+
+  Widget _buildDateSelector() {
+    return Card(
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: TeaAppTheme.defaultRadius),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Select Date:',
+              style: TeaAppTheme.textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            TextButton(
+              onPressed: () async {
+                final pickedDate = await showDatePicker(
+                  context: context,
+                  initialDate: _selectedDate,
+                  firstDate: DateTime(2020),
+                  lastDate: DateTime.now(),
+                );
+                if (pickedDate != null) {
+                  setState(() {
+                    _selectedDate = pickedDate;
+                  });
+                }
+              },
+              child: Row(
+                children: [
+                  Icon(Icons.calendar_today, color: TeaAppTheme.leafGreen, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
+                    style: TeaAppTheme.textTheme.bodyLarge?.copyWith(
+                      color: TeaAppTheme.leafGreen,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   // 🔘 Reusable Cup Buttons
   Widget _cupButton(String label, VoidCallback onPressed, {Color? color}) {
