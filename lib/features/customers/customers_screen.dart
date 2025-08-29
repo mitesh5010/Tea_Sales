@@ -25,7 +25,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
       "name": "Sita Sharma",
       "phone": "9988776655",
       "address": "Maninagar, Ahmedabad",
-      "balance": -50.0,
+      "balance": 50.0,
       "transactions": [
         {"type": "sale", "amount": 50, "date": "2025-08-21"},
       ],
@@ -250,14 +250,14 @@ class _CustomersScreenState extends State<CustomersScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: balance >= 0 ? Colors.green.withOpacity(0.1) : Colors.red.withOpacity(0.1),
+        color:  Colors.green.withOpacity(0.1),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
-        "${balance >= 0 ? "+" : "-"}₹${balance.abs()}",
+        "₹${balance.abs()}",
         style: TextStyle(
           fontWeight: FontWeight.bold,
-          color: balance >= 0 ? Colors.green : Colors.red,
+          color:  Colors.green,
         ),
       ),
     );
