@@ -54,7 +54,7 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
           BottomBarItem(
             inActiveItem: Icon(Icons.people, color: Colors.grey),
             activeItem: Icon(Icons.people, color: Color.fromARGB(255, 255, 255, 255)),
-            itemLabel: 'Customers',
+            itemLabel: 'People',
           ),
           BottomBarItem(
             inActiveItem: Icon(Icons.local_cafe, color: Colors.grey),
