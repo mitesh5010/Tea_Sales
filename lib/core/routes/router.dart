@@ -26,7 +26,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/customers',
-            builder: (context, state) => const CustomersScreen(),
+            builder: (context, state) =>  CustomersScreen(),
           ),
           GoRoute(
             path: '/add-sale',
