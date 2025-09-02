@@ -13,10 +13,10 @@ class _ReportScreenState extends State<ReportScreen> {
   DateTime _selectedDate = DateTime.now();
   String _selectedReportType = 'Daily';
   final List<String> _reportTypes = ['Daily', 'Weekly', 'Monthly', 'Yearly'];
-  bool _showCups = true; // Toggle between cups and amount
+  bool _showCups = true;
 
   final List<SalesData> _dailySales = [
-    SalesData('Mon', 120, 84), // cups, amount
+    SalesData('Mon', 120, 84),
     SalesData('Tue', 180, 126),
     SalesData('Wed', 150, 105),
     SalesData('Thu', 220, 154),
@@ -34,12 +34,17 @@ class _ReportScreenState extends State<ReportScreen> {
   @override
   Widget build(BuildContext context) {
     final totalCups = _dailySales.fold<int>(0, (sum, data) => sum + data.cups);
-    final totalAmount = _dailySales.fold<double>(0, (sum, data) => sum + data.amount);
+    final totalAmount = _dailySales.fold<double>(
+      0,
+      (sum, data) => sum + data.amount,
+    );
 
     return Scaffold(
       appBar: const TopBar(title: "Sales Reports"),
       body: Container(
-        decoration: const BoxDecoration(gradient: TeaAppTheme.backgroundGradient),
+        decoration: const BoxDecoration(
+          gradient: TeaAppTheme.backgroundGradient,
+        ),
         child: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(16),
@@ -73,16 +78,19 @@ class _ReportScreenState extends State<ReportScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Select Date:',
-                style: TeaAppTheme.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                )),
+            Text(
+              'Select Date:',
+              style: TeaAppTheme.textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             TextButton.icon(
               icon: Icon(Icons.calendar_today, color: TeaAppTheme.leafGreen),
               label: Text(
                 '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                style: TeaAppTheme.textTheme.bodyLarge
-                    ?.copyWith(color: TeaAppTheme.leafGreen),
+                style: TeaAppTheme.textTheme.bodyLarge?.copyWith(
+                  color: TeaAppTheme.leafGreen,
+                ),
               ),
               onPressed: () async {
                 final pickedDate = await showDatePicker(
@@ -112,19 +120,22 @@ class _ReportScreenState extends State<ReportScreen> {
           child: Wrap(
             spacing: 8,
             alignment: WrapAlignment.center,
-            children: _reportTypes.map((type) {
-              final isSelected = type == _selectedReportType;
-              return ChoiceChip(
-                label: Text(type),
-                selected: isSelected,
-                onSelected: (_) => setState(() => _selectedReportType = type),
-                backgroundColor: Colors.white,
-                selectedColor: TeaAppTheme.leafGreen,
-                labelStyle: TextStyle(
-                  color: isSelected ? Colors.white : TeaAppTheme.darkBrown,
+            children: [
+              for (final type in _reportTypes)
+                ChoiceChip(
+                  label: Text(type),
+                  selected: type == _selectedReportType,
+                  onSelected: (_) => setState(() => _selectedReportType = type),
+                  backgroundColor: Colors.white,
+                  selectedColor: TeaAppTheme.leafGreen,
+                  labelStyle: TextStyle(
+                    color:
+                        type == _selectedReportType
+                            ? Colors.white
+                            : TeaAppTheme.darkBrown,
+                  ),
                 ),
-              );
-            }).toList(),
+            ],
           ),
         ),
       ),
@@ -155,7 +166,12 @@ class _ReportScreenState extends State<ReportScreen> {
     );
   }
 
-  Widget _buildSummaryCard(String title, String value, IconData icon, Color color) {
+  Widget _buildSummaryCard(
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       height: 120,
       decoration: BoxDecoration(
@@ -209,33 +225,30 @@ class _ReportScreenState extends State<ReportScreen> {
           ),
         ),
         const SizedBox(width: 8),
-        ChoiceChip(
-          label: Text('Cups'),
-          selected: _showCups,
-          onSelected: (_) => setState(() => _showCups = true),
-          selectedColor: TeaAppTheme.leafGreen,
-          labelStyle: TextStyle(
-            color: _showCups ? Colors.white : TeaAppTheme.darkBrown,
-          ),
-        ),
-        const SizedBox(width: 8),
-        ChoiceChip(
-          label: Text('Amount'),
-          selected: !_showCups,
-          onSelected: (_) => setState(() => _showCups = false),
-          selectedColor: TeaAppTheme.leafGreen,
-          labelStyle: TextStyle(
-            color: !_showCups ? Colors.white : TeaAppTheme.darkBrown,
-          ),
-        ),
+        ...['Cups', 'Amount'].map((label) {
+          final selected = (label == 'Cups') == _showCups;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: ChoiceChip(
+              label: Text(label),
+              selected: selected,
+              onSelected: (_) => setState(() => _showCups = label == 'Cups'),
+              selectedColor: TeaAppTheme.leafGreen,
+              labelStyle: TextStyle(
+                color: selected ? Colors.white : TeaAppTheme.darkBrown,
+              ),
+            ),
+          );
+        }),
       ],
     );
   }
 
   Widget _buildSalesChart() {
-    final maxValue = _showCups
-        ? _dailySales.map((e) => e.cups).reduce((a, b) => a > b ? a : b)
-        : _dailySales.map((e) => e.amount).reduce((a, b) => a > b ? a : b);
+    final maxValue =
+        _showCups
+            ? _dailySales.map((e) => e.cups).reduce((a, b) => a > b ? a : b)
+            : _dailySales.map((e) => e.amount).reduce((a, b) => a > b ? a : b);
 
     return Card(
       elevation: 4,
@@ -253,48 +266,56 @@ class _ReportScreenState extends State<ReportScreen> {
             ),
             const SizedBox(height: 16),
             SizedBox(
-              height: 200,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: _dailySales.map((data) {
-                  final value = _showCups ? data.cups : data.amount;
-                  final barHeight = (value / maxValue) * 150;
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        width: 25,
-                        height: barHeight,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              TeaAppTheme.leafGreen,
-                              TeaAppTheme.leafGreen.withOpacity(0.7),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Center(
-                          child: Text(
-                            _showCups ? '${value}' : '₹${value}',
-                            style: TeaAppTheme.textTheme.bodySmall?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+              height: 220,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (final data in _dailySales)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                        ), // spacing
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              _showCups ? '${data.cups}' : '₹${data.amount}',
+                              style: TeaAppTheme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
                             ),
-                          ),
+                            const SizedBox(height: 4),
+                            Container(
+                              width: 16, // thin bar
+                              height:
+                                  (_showCups ? data.cups : data.amount) /
+                                  maxValue *
+                                  150,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    TeaAppTheme.leafGreen,
+                                    TeaAppTheme.leafGreen.withOpacity(0.7),
+                                  ],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                ),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              data.day,
+                              style: TeaAppTheme.textTheme.bodySmall,
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        data.day,
-                        style: TeaAppTheme.textTheme.bodySmall,
-                      ),
-                    ],
-                  );
-                }).toList(),
+                  ],
+                ),
               ),
             ),
           ],
@@ -321,42 +342,40 @@ class _ReportScreenState extends State<ReportScreen> {
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: _paymentMethodData.map((data) {
-                return Column(
-                  children: [
-                    SizedBox(
-                      width: 70,
-                      height: 70,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          CircularProgressIndicator(
-                            value: data.value / 100,
-                            backgroundColor: Colors.grey[200],
-                            color: data.color,
-                            strokeWidth: 8,
-                          ),
-                          Center(
-                            child: Text(
-                              '${data.value.toInt()}%',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: TeaAppTheme.darkBrown,
-                                fontSize: 12,
+              children: [
+                for (final data in _paymentMethodData)
+                  Column(
+                    children: [
+                      SizedBox(
+                        width: 70,
+                        height: 70,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            CircularProgressIndicator(
+                              value: data.value / 100,
+                              backgroundColor: Colors.grey[200],
+                              color: data.color,
+                              strokeWidth: 8,
+                            ),
+                            Center(
+                              child: Text(
+                                '${data.value.toInt()}%',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: TeaAppTheme.darkBrown,
+                                  fontSize: 12,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      data.label,
-                      style: TeaAppTheme.textTheme.bodySmall,
-                    ),
-                  ],
-                );
-              }).toList(),
+                      const SizedBox(height: 4),
+                      Text(data.label, style: TeaAppTheme.textTheme.bodySmall),
+                    ],
+                  ),
+              ],
             ),
           ],
         ),
@@ -415,9 +434,7 @@ class _ReportScreenState extends State<ReportScreen> {
         ),
         backgroundColor: TeaAppTheme.leafGreen,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: TeaAppTheme.defaultRadius,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: TeaAppTheme.defaultRadius),
       ),
     );
   }
