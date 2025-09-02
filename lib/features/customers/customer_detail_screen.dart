@@ -32,7 +32,12 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
         backgroundColor: TeaAppTheme.leafGreen,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).padding.bottom),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          16,
+          16,
+          MediaQuery.of(context).padding.bottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -51,13 +56,19 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
             _CollapsibleSection(
               title: "Payment History",
               isExpanded: _showPaymentHistory,
-              onToggle: () => setState(() => _showPaymentHistory = !_showPaymentHistory),
+              onToggle:
+                  () => setState(
+                    () => _showPaymentHistory = !_showPaymentHistory,
+                  ),
               child: TransactionHistoryList(transactions, _startDate, _endDate),
             ),
             _CollapsibleSection(
               title: "Sales History",
               isExpanded: _showCupSalesHistory,
-              onToggle: () => setState(() => _showCupSalesHistory = !_showCupSalesHistory),
+              onToggle:
+                  () => setState(
+                    () => _showCupSalesHistory = !_showCupSalesHistory,
+                  ),
               child: CupSalesHistoryList(cupSales, _startDate, _endDate),
             ),
           ],
@@ -73,28 +84,29 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
 
     showDialog(
       context: context,
-      builder: (context) => Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: TeaAppTheme.defaultRadius,
-        ),
-        child: _PaymentDialogContent(
-          amountController: amountController,
-          selectedMode: selectedMode,
-          selectedDate: selectedDate,
-          onSave: () {
-            if (amountController.text.isNotEmpty) {
-              _addPayment(
-                double.parse(amountController.text),
-                selectedDate,
-                selectedMode,
-              );
-              Navigator.of(context).pop();
-            }
-          },
-          onDateChanged: (date) => selectedDate = date,
-          onModeChanged: (mode) => selectedMode = mode,
-        ),
-      ),
+      builder:
+          (context) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: TeaAppTheme.defaultRadius,
+            ),
+            child: _PaymentDialogContent(
+              amountController: amountController,
+              selectedMode: selectedMode,
+              selectedDate: selectedDate,
+              onSave: () {
+                if (amountController.text.isNotEmpty) {
+                  _addPayment(
+                    double.parse(amountController.text),
+                    selectedDate,
+                    selectedMode,
+                  );
+                  Navigator.of(context).pop();
+                }
+              },
+              onDateChanged: (date) => selectedDate = date,
+              onModeChanged: (mode) => selectedMode = mode,
+            ),
+          ),
     );
   }
 
@@ -124,22 +136,23 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
   void _generateReport(BuildContext context) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          'Report Generated',
-          style: TeaAppTheme.textTheme.titleLarge,
-        ),
-        content: Text(
-          'Customer report for ${widget.customer['name']} has been generated successfully.',
-          style: TeaAppTheme.textTheme.bodyMedium,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text('OK', style: TeaAppTheme.textTheme.bodyMedium),
+      builder:
+          (context) => AlertDialog(
+            title: Text(
+              'Report Generated',
+              style: TeaAppTheme.textTheme.titleLarge,
+            ),
+            content: Text(
+              'Customer report for ${widget.customer['name']} has been generated successfully.',
+              style: TeaAppTheme.textTheme.bodyMedium,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text('OK', style: TeaAppTheme.textTheme.bodyMedium),
+              ),
+            ],
           ),
-        ],
-      ),
     );
   }
 
@@ -171,26 +184,27 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
 
     showDialog(
       context: context,
-      builder: (context) => Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: TeaAppTheme.defaultRadius,
-        ),
-        child: _DateRangePickerContent(
-          startDate: startDate,
-          endDate: endDate,
-          onApply: () {
-            setState(() {
-              _startDate = startDate;
-              _endDate = endDate;
-            });
-            Navigator.of(context).pop();
-          },
-          onDateChanged: (start, end) {
-            startDate = start;
-            endDate = end;
-          },
-        ),
-      ),
+      builder:
+          (context) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: TeaAppTheme.defaultRadius,
+            ),
+            child: _DateRangePickerContent(
+              startDate: startDate,
+              endDate: endDate,
+              onApply: () {
+                setState(() {
+                  _startDate = startDate;
+                  _endDate = endDate;
+                });
+                Navigator.of(context).pop();
+              },
+              onDateChanged: (start, end) {
+                startDate = start;
+                endDate = end;
+              },
+            ),
+          ),
     );
   }
 }
@@ -217,10 +231,12 @@ class _InfoCard extends StatelessWidget {
           ),
         ),
         subtitle: Text(value, style: TeaAppTheme.textTheme.bodyMedium),
-        onTap: isPhone
-            ? () => _CustomerDetailScreenState()._makePhoneCall(value)
-            : null,
-        trailing: isPhone ? Icon(Icons.call, color: TeaAppTheme.leafGreen) : null,
+        onTap:
+            isPhone
+                ? () => _CustomerDetailScreenState()._makePhoneCall(value)
+                : null,
+        trailing:
+            isPhone ? Icon(Icons.call, color: TeaAppTheme.leafGreen) : null,
       ),
     );
   }
@@ -337,17 +353,18 @@ class _PaymentDialogContentState extends State<_PaymentDialogContent> {
               ),
               labelStyle: TeaAppTheme.textTheme.bodyMedium,
             ),
-            items: ['Cash', 'UPI', 'Credit', 'Bank Transfer']
-                .map(
-                  (mode) => DropdownMenuItem(
-                    value: mode,
-                    child: Text(
-                      mode,
-                      style: TeaAppTheme.textTheme.bodyMedium,
-                    ),
-                  ),
-                )
-                .toList(),
+            items:
+                ['Cash', 'UPI', 'Credit', 'Bank Transfer']
+                    .map(
+                      (mode) => DropdownMenuItem(
+                        value: mode,
+                        child: Text(
+                          mode,
+                          style: TeaAppTheme.textTheme.bodyMedium,
+                        ),
+                      ),
+                    )
+                    .toList(),
             onChanged: (value) => widget.onModeChanged(value!),
           ),
           const SizedBox(height: 20),
@@ -487,10 +504,7 @@ class BalanceCard extends StatelessWidget {
         width: double.infinity, // full width
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              TeaAppTheme.deepForestGreen,
-              TeaAppTheme.leafGreen,
-            ],
+            colors: [TeaAppTheme.deepForestGreen, TeaAppTheme.leafGreen],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -617,7 +631,6 @@ class BalanceManagementSection extends StatelessWidget {
   }
 }
 
-
 class TransactionHistoryList extends StatelessWidget {
   final List<Map<String, dynamic>> transactions;
   final DateTime? startDate;
@@ -648,7 +661,8 @@ class TransactionHistoryList extends StatelessWidget {
     final filteredTransactions = _filterTransactions();
     final totalAmount = filteredTransactions.fold<double>(
       0,
-      (sum, transaction) => sum + (double.tryParse(transaction['amount'].toString()) ?? 0.0),
+      (sum, transaction) =>
+          sum + (double.tryParse(transaction['amount'].toString()) ?? 0.0),
     );
 
     return Padding(
@@ -672,9 +686,7 @@ class TransactionHistoryList extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.payment, 
-                         color: Colors.white, 
-                         size: 18),
+                    Icon(Icons.payment, color: Colors.white, size: 18),
                     const SizedBox(width: 8),
                     Text(
                       "₹${totalAmount.toStringAsFixed(2)}",
@@ -686,10 +698,13 @@ class TransactionHistoryList extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               // Filter button
               ElevatedButton.icon(
-                onPressed: () => _CustomerDetailScreenState()._showDateRangePicker(context),
+                onPressed:
+                    () => _CustomerDetailScreenState()._showDateRangePicker(
+                      context,
+                    ),
                 icon: Icon(
                   Icons.filter_list,
                   color: TeaAppTheme.creamWhite,
@@ -714,9 +729,9 @@ class TransactionHistoryList extends StatelessWidget {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // Date range indicator (only shown when filtered)
           if (startDate != null && endDate != null)
             Padding(
@@ -729,16 +744,18 @@ class TransactionHistoryList extends StatelessWidget {
                 ),
               ),
             ),
-          
+
           if (filteredTransactions.isEmpty)
             Center(
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    Icon(Icons.receipt_long_outlined, 
-                         size: 48, 
-                         color: Colors.grey[400]),
+                    Icon(
+                      Icons.receipt_long_outlined,
+                      size: 48,
+                      color: Colors.grey[400],
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       "No transactions found",
@@ -764,8 +781,9 @@ class TransactionHistoryList extends StatelessWidget {
               itemCount: filteredTransactions.length,
               itemBuilder: (context, index) {
                 final transaction = filteredTransactions[index];
-                final amount = double.tryParse(transaction['amount'].toString()) ?? 0.0;
-                
+                final amount =
+                    double.tryParse(transaction['amount'].toString()) ?? 0.0;
+
                 return Card(
                   margin: const EdgeInsets.symmetric(vertical: 4),
                   shape: RoundedRectangleBorder(
@@ -778,8 +796,8 @@ class TransactionHistoryList extends StatelessWidget {
                         transaction['paymentMode'] == 'Cash'
                             ? Icons.money
                             : transaction['paymentMode'] == 'UPI'
-                                ? Icons.account_balance_wallet
-                                : Icons.credit_card,
+                            ? Icons.account_balance_wallet
+                            : Icons.credit_card,
                         color: Colors.white,
                       ),
                     ),
@@ -802,6 +820,7 @@ class TransactionHistoryList extends StatelessWidget {
     );
   }
 }
+
 class CupSalesHistoryList extends StatelessWidget {
   final List<Map<String, dynamic>> cupSales;
   final DateTime? startDate;
@@ -856,9 +875,7 @@ class CupSalesHistoryList extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.local_cafe, 
-                         color: Colors.white, 
-                         size: 18),
+                    Icon(Icons.local_cafe, color: Colors.white, size: 18),
                     const SizedBox(width: 8),
                     Text(
                       "$totalCups cups",
@@ -870,10 +887,13 @@ class CupSalesHistoryList extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               // Filter button
               ElevatedButton.icon(
-                onPressed: () => _CustomerDetailScreenState()._showDateRangePicker(context),
+                onPressed:
+                    () => _CustomerDetailScreenState()._showDateRangePicker(
+                      context,
+                    ),
                 icon: Icon(
                   Icons.filter_list,
                   color: TeaAppTheme.creamWhite,
@@ -898,9 +918,9 @@ class CupSalesHistoryList extends StatelessWidget {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // Date range indicator (only shown when filtered)
           if (startDate != null && endDate != null)
             Padding(
@@ -913,16 +933,18 @@ class CupSalesHistoryList extends StatelessWidget {
                 ),
               ),
             ),
-          
+
           if (filteredSales.isEmpty)
             Center(
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    Icon(Icons.local_cafe_outlined, 
-                         size: 48, 
-                         color: Colors.grey[400]),
+                    Icon(
+                      Icons.local_cafe_outlined,
+                      size: 48,
+                      color: Colors.grey[400],
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       "No cup sales found",

@@ -13,14 +13,10 @@ class _AddSaleScreenState extends State<AddSaleScreen>
     with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   DateTime _selectedDate = DateTime.now();
-
-  // Preloaded customer list (you can load this from DB later)
   final List<String> customers = ["Ramesh", "Suresh", "Mahesh", "Kamlesh"];
   String? selectedCustomer;
-
   int totalCups = 0;
   final TextEditingController notesController = TextEditingController();
-
   late AnimationController _animController;
   late Animation<double> _fadeIn;
 
@@ -44,8 +40,7 @@ class _AddSaleScreenState extends State<AddSaleScreen>
 
   void _addCups(int cups) {
     setState(() {
-      totalCups += cups;
-      if (totalCups < 0) totalCups = 0; // prevent negative
+      totalCups = (totalCups + cups).clamp(0, 9999);
     });
   }
 
@@ -66,14 +61,18 @@ class _AddSaleScreenState extends State<AddSaleScreen>
       child: Scaffold(
         appBar: const TopBar(title: "Add Sale"),
         body: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).padding.bottom),
+          padding: EdgeInsets.fromLTRB(
+            16,
+            16,
+            16,
+            MediaQuery.of(context).padding.bottom,
+          ),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _buildDateSelector(),
-                // 👤 Customer Dropdown
                 Card(
                   elevation: 4,
                   shape: RoundedRectangleBorder(
@@ -107,9 +106,6 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                     ),
                   ),
                 ),
-
-                // const SizedBox(height: 20),
-                // 🧾 Total Cups Display + Quick Buttons
                 Card(
                   elevation: 4,
                   shape: RoundedRectangleBorder(
@@ -128,9 +124,6 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        // const SizedBox(height: 12),
-
-                        // ➖ Counter Row ➕
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -166,10 +159,6 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                             ),
                           ],
                         ),
-
-                        // const SizedBox(height: 16),
-
-                        // ⚡ Quick Add Buttons
                         Wrap(
                           spacing: 12,
                           children: [
@@ -186,10 +175,6 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                     ),
                   ),
                 ),
-
-                // const SizedBox(height: 20),
-
-                // 📝 Notes (Optional)
                 Card(
                   elevation: 4,
                   shape: RoundedRectangleBorder(
@@ -210,14 +195,11 @@ class _AddSaleScreenState extends State<AddSaleScreen>
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 20),
-
-                // 🌈 Save Button
                 GradientButton(
                   text: "Save Sale",
                   onPressed: _saveSale,
-                  height: 50, // medium size button
+                  height: 50,
                 ),
               ],
             ),
@@ -258,7 +240,11 @@ class _AddSaleScreenState extends State<AddSaleScreen>
               },
               child: Row(
                 children: [
-                  Icon(Icons.calendar_today, color: TeaAppTheme.leafGreen, size: 20),
+                  Icon(
+                    Icons.calendar_today,
+                    color: TeaAppTheme.leafGreen,
+                    size: 20,
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
@@ -275,8 +261,6 @@ class _AddSaleScreenState extends State<AddSaleScreen>
     );
   }
 
-
-  // 🔘 Reusable Cup Buttons
   Widget _cupButton(String label, VoidCallback onPressed, {Color? color}) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
@@ -289,4 +273,6 @@ class _AddSaleScreenState extends State<AddSaleScreen>
       child: Text(label, style: const TextStyle(fontSize: 16)),
     );
   }
+
+  // 🔘 Reusable Cup Buttons
 }

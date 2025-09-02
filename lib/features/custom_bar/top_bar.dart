@@ -30,7 +30,8 @@ class TopBar extends StatelessWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.only(left: 8.0),
             child: Image.asset(
               "assets/images/bg-paypool.png",
-              height: 36,
+              height: 46,
+              width: 46,
             ),
           ),
           const SizedBox(width: 12),

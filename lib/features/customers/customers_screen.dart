@@ -31,7 +31,6 @@ class _CustomersScreenState extends State<CustomersScreen> {
       ],
     },
   ];
-
   final TextEditingController _searchController = TextEditingController();
 
   void _addCustomer(String name, String phone, String address) {
@@ -59,97 +58,99 @@ class _CustomersScreenState extends State<CustomersScreen> {
 
     showDialog(
       context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      builder:
+          (ctx) => Dialog(
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    "Add Customer",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.teal,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "Add Customer",
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.teal,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        icon: const Icon(Icons.close, color: Colors.grey),
+                      ),
+                    ],
                   ),
-                  IconButton(
-                    onPressed: () => Navigator.pop(ctx),
-                    icon: const Icon(Icons.close, color: Colors.grey),
+                  const SizedBox(height: 20),
+                  _inputField(nameCtrl, "Customer Name", Icons.person),
+                  const SizedBox(height: 16),
+                  _inputField(
+                    phoneCtrl,
+                    "Phone Number",
+                    Icons.phone,
+                    keyboard: TextInputType.phone,
+                  ),
+                  const SizedBox(height: 16),
+                  _inputField(
+                    addressCtrl,
+                    "Address",
+                    Icons.location_on,
+                    maxLines: 2,
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text(
+                            "Cancel",
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (nameCtrl.text.isNotEmpty &&
+                                phoneCtrl.text.isNotEmpty) {
+                              _addCustomer(
+                                nameCtrl.text,
+                                phoneCtrl.text,
+                                addressCtrl.text,
+                              );
+                              Navigator.pop(ctx);
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.teal,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text("Save"),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
-              _inputField(nameCtrl, "Customer Name", Icons.person),
-              const SizedBox(height: 16),
-              _inputField(
-                phoneCtrl,
-                "Phone Number",
-                Icons.phone,
-                keyboard: TextInputType.phone,
-              ),
-              const SizedBox(height: 16),
-              _inputField(
-                addressCtrl,
-                "Address",
-                Icons.location_on,
-                maxLines: 2,
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Text(
-                        "Cancel",
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        if (nameCtrl.text.isNotEmpty && phoneCtrl.text.isNotEmpty) {
-                          _addCustomer(
-                            nameCtrl.text,
-                            phoneCtrl.text,
-                            addressCtrl.text,
-                          );
-                          Navigator.pop(ctx);
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.teal,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Text("Save"),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -199,15 +200,16 @@ class _CustomersScreenState extends State<CustomersScreen> {
         decoration: InputDecoration(
           hintText: "Search customers...",
           prefixIcon: const Icon(Icons.search, color: Colors.teal),
-          suffixIcon: _searchController.text.isNotEmpty
-              ? IconButton(
-                  onPressed: () {
-                    _searchController.clear();
-                    setState(() {});
-                  },
-                  icon: const Icon(Icons.clear, color: Colors.grey),
-                )
-              : null,
+          suffixIcon:
+              _searchController.text.isNotEmpty
+                  ? IconButton(
+                    onPressed: () {
+                      _searchController.clear();
+                      setState(() {});
+                    },
+                    icon: const Icon(Icons.clear, color: Colors.grey),
+                  )
+                  : null,
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
@@ -250,15 +252,12 @@ class _CustomersScreenState extends State<CustomersScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color:  Colors.green.withOpacity(0.1),
+        color: Colors.green.withOpacity(0.1),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
         "₹${balance.abs()}",
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color:  Colors.green,
-        ),
+        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green),
       ),
     );
   }
@@ -267,11 +266,14 @@ class _CustomersScreenState extends State<CustomersScreen> {
   Widget build(BuildContext context) {
     final bottomNavigationBarHeight = MediaQuery.of(context).padding.bottom;
     String searchText = _searchController.text.toLowerCase();
-    List<Map<String, dynamic>> filtered = customers
-        .where(
-          (c) => c["name"].toLowerCase().contains(searchText) || c["phone"].contains(searchText),
-        )
-        .toList();
+    List<Map<String, dynamic>> filtered =
+        customers
+            .where(
+              (c) =>
+                  c["name"].toLowerCase().contains(searchText) ||
+                  c["phone"].contains(searchText),
+            )
+            .toList();
 
     return Scaffold(
       appBar: const TopBar(title: "Customers"),
@@ -290,39 +292,40 @@ class _CustomersScreenState extends State<CustomersScreen> {
             ),
             const SizedBox(height: 10),
             Expanded(
-              child: filtered.isEmpty
-                  ? const Center(
-                      child: Text(
-                        "No customers found",
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
-                      ),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: filtered.length,
-                      itemBuilder: (ctx, i) {
-                        var customer = filtered[i];
-                        return Card(
-                          elevation: 3,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          margin: const EdgeInsets.symmetric(vertical: 4),
-                          child: ListTile(
-                            onTap: () => _openCustomerDetails(customer),
-                            contentPadding: const EdgeInsets.all(12),
-                            title: Text(
-                              customer["name"],
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
+              child:
+                  filtered.isEmpty
+                      ? const Center(
+                        child: Text(
+                          "No customers found",
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                      )
+                      : ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemCount: filtered.length,
+                        itemBuilder: (ctx, i) {
+                          var customer = filtered[i];
+                          return Card(
+                            elevation: 3,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
                             ),
-                            trailing: _balanceChip(customer["balance"]),
-                          ),
-                        );
-                      },
-                    ),
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            child: ListTile(
+                              onTap: () => _openCustomerDetails(customer),
+                              contentPadding: const EdgeInsets.all(12),
+                              title: Text(
+                                customer["name"],
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              trailing: _balanceChip(customer["balance"]),
+                            ),
+                          );
+                        },
+                      ),
             ),
           ],
         ),

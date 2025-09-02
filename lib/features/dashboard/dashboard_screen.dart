@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tea_sales/core/theme/app_theme.dart';
-
 import '../custom_bar/top_bar.dart';
-
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -25,7 +23,7 @@ class DashboardScreen extends StatelessWidget {
               _buildMiniStatsRow(),
               const SizedBox(height: 24),
               _buildRecentActivities(),
-              const SizedBox(height: 100), // space for FAB
+              const SizedBox(height: 100),
             ],
           ),
         ),
@@ -33,7 +31,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // ☕️ Slogan Card
   Widget _buildSloganCard() {
     return Container(
       padding: const EdgeInsets.all(24),
@@ -55,7 +52,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // 💰 Today's Sales
   Widget _buildTodaysSalesCard() {
     return Container(
       padding: const EdgeInsets.all(20),
@@ -96,7 +92,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // 📊 Mini Stats Row (Cups + Customers)
   Widget _buildMiniStatsRow() {
     return Row(
       children: [
@@ -139,7 +134,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // 🕒 Recent Activities
   Widget _buildRecentActivities() {
     final activities = [
       {"title": "Earl Grey sold", "time": "2 min ago", "amount": "₹180"},
